@@ -1,0 +1,207 @@
+* {
+    box-sizing: border-box;
+}
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+    background-image: url('Pages/asfalt-light.png');
+    overflow: hidden;
+    font-family: sans-serif;
+}
+
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ANIMACIÓN DEL LOADER */
+
+@keyframes glowPulsante {
+    0% {
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        transform: scale(1);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 25px rgba(255, 255, 255, 1));
+        transform: scale(1.05);
+    }
+
+    100% {
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        transform: scale(1);
+    }
+}
+
+.logo-glow {
+    width: 150px;
+    height: auto;
+    animation: glowPulsante 2s ease-in-out infinite;
+}
+
+.escenario {
+    visibility: hidden;
+}
+
+/* ANIMACION DE ENTRADA A LA PORTADA */
+
+@keyframes aparecerSuave {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.escenario[style*="visibility: visible"] {
+    animation: aparecerSuave 3s ease-out;
+    visibility: visible;
+}
+
+.escenario {
+    perspective: 2000px;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.libro {
+    width: min(42vw, 80vh);
+    height: min(42vw, 80vh);
+    position: relative;
+    transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+    transform-style: preserve-3d;
+
+    max-width: 900px;
+    max-height: 900px;
+}
+
+.libro.abierto {
+    transform: translateX(50%);
+}
+
+.libro.cerrado-back {
+    transform: translateX(100%);
+}
+
+.pagina {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+    will-change: transform;
+    pointer-events: none;
+}
+
+.pagina.abierta {
+    transform: rotateY(-180deg);
+}
+
+.cara {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 4px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+/* El frente se empuja un poquito hacia el usuario */
+.cara.frente {
+    transform: translateZ(1px);
+}
+
+/* El dorso se rota Y se empuja un poquito hacia el fondo del libro */
+.cara.dorso {
+    transform: rotateY(180deg) translateZ(1px);
+}
+
+
+/* Caso 1: Imagen que ocupa TODO el cuadrado */
+.entera {
+    background-size: cover;
+    background-position: center;
+}
+
+/* Caso 2: Imagen que se corta a la MITAD IZQUIERDA */
+.mitad-izq {
+    background-size: 200% 100%;
+    background-position: left center;
+}
+
+/* Caso 3: Imagen que se corta a la MITAD DERECHA */
+.mitad-der {
+    background-size: 200% 100%;
+    background-position: right center;
+}
+
+/* --- BOTONES --- */
+.flecha {
+    position: absolute;
+    pointer-events: auto;
+    right: 2vmin;
+    top: 50%;
+
+    transform: translateY(-50%) scale(1);
+
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+        filter 0.3s ease;
+}
+
+.flecha:hover {
+    transform: translateY(-50%) scale(1.2);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
+}
+
+.flecha img {
+    width: 6vw;
+    min-width: 35px;
+    max-width: 70px;
+    filter: invert(1);
+}
+
+.flecha.prev {
+    left: 2vmin;
+    right: auto;
+}

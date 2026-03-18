@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Código Inverso</title>
+    <link rel="icon" type="image/png" href="Pages/favicon.png">
+    <link rel="stylesheet" href="main.css">
+</head>
+
+<body>
+    <div id="loader">
+        <div class="logo-container">
+            <img src="Pages/iso.png" alt="Cargando..." class="logo-glow">
+        </div>
+    </div>
+    <div class="escenario">
+        <div class="libro" id="album">
+            <div class="pagina" id="p1">
+                <div class="cara frente entera" style="background-image: url('Pages/Front.webp');"></div>
+                <div class="cara dorso mitad-izq" style="background-image: url('Pages/2.webp');"></div>
+            </div>
+
+            <div class="pagina" id="p2">
+                <div class="cara frente mitad-der" style="background-image: url('Pages/2.webp');"></div>
+                <div class="cara dorso mitad-izq" style="background-image: url('Pages/3.webp');"></div>
+            </div>
+
+            <div class="pagina" id="p3">
+                <div class="cara frente mitad-der" style="background-image: url('Pages/3.webp');"></div>
+                <div class="cara dorso mitad-izq" style="background-image: url('Pages/4.webp');"></div>
+            </div>
+
+            <div class="pagina" id="p4">
+                <div class="cara frente mitad-der" style="background-image: url('Pages/4.webp');"></div>
+                <div class="cara dorso mitad-izq" style="background-image: url('Pages/5.webp');"></div>
+            </div>
+
+            <div class="pagina" id="p5">
+                <div class="cara frente mitad-der" style="background-image: url('Pages/5.webp');"></div>
+                <div class="cara dorso mitad-izq" style="background-image: url('Pages/6.webp');"></div>
+            </div>
+
+            <div class="pagina" id="p6">
+                <div class="cara frente mitad-der" style="background-image: url('Pages/6.webp');"></div>
+                <div class="cara dorso mitad-izq" style="background-image: url('Pages/7.webp');"></div>
+            </div>
+
+            <div class="pagina" id="p7">
+                <div class="cara frente mitad-der" style="background-image: url('Pages/7.webp');"></div>
+                <div class="cara dorso mitad-izq" style="background-image: url('Pages/8.webp');"></div>
+            </div>
+
+            <div class="pagina" id="p8">
+                <div class="cara frente mitad-der" style="background-image: url('Pages/8.webp');"></div>
+                <div class="cara dorso entera" style="background-image: url('Pages/Back.webp');"></div>
+            </div>
+
+        </div>
+
+        <button id="btn-next" class="flecha">
+            <img src="Pages/flecha-correcta.png" alt="Siguiente" style="filter: invert(1);">
+        </button>
+
+        <button id="btn-prev" class="flecha prev" style="display: none;">
+            <img src="Pages/flecha-correcta.png" alt="Anterior" style="filter: invert(1); transform: rotate(180deg);">
+        </button>
+
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
