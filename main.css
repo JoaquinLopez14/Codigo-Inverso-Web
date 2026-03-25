@@ -6,14 +6,42 @@ body,
 html {
     margin: 0;
     padding: 0;
-    height: 100vh;
+    height: 100%;
+    height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #000;
-    background-image: url('Pages/asfalt-light.png');
     overflow: hidden;
     font-family: sans-serif;
+}
+
+/* --- OCULTAR BARRAS DE SCROLL --- */
+
+/* 1. Para Chrome, Safari y Opera (El famoso motor WebKit) */
+body::-webkit-scrollbar,
+html::-webkit-scrollbar,
+.escenario::-webkit-scrollbar {
+    display: none;
+}
+
+/* 2. Para Firefox, IE y Edge */
+body,
+html,
+.escenario {
+    -ms-overflow-style: none;
+    /* IE y Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
+    object-fit: cover;
+    z-index: -1;
 }
 
 #loader {
@@ -24,6 +52,7 @@ html {
     height: 100vh;
     background-color: #000;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     z-index: 9999;
@@ -55,6 +84,55 @@ html {
     }
 }
 
+/* --- PANEL DE MÚSICA --- */
+.panel-musica {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 30px;
+    width: max-content;
+    position: absolute;
+    z-index: 2000;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 15px;
+    border-radius: 30px;
+    backdrop-filter: blur(5px);
+}
+
+.panel-musica button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    filter: invert(1);
+    transition: transform 0.2s;
+}
+
+.panel-musica button:hover {
+    transform: scale(1.2);
+}
+
+/* El botón del loader */
+#btn-entrar {
+    margin-top: 30px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background 0.3s, color 0.3s;
+}
+
+#btn-entrar:hover {
+    background: white;
+    color: black;
+}
+
 .logo-glow {
     width: 150px;
     height: auto;
@@ -78,7 +156,7 @@ html {
 }
 
 .escenario[style*="visibility: visible"] {
-    animation: aparecerSuave 3s ease-out;
+    animation: aparecerSuave 4s ease-out;
     visibility: visible;
 }
 
@@ -167,10 +245,29 @@ html {
     background-position: right center;
 }
 
+/* --- ANIMACIÓN DE PULSO SUAVE --- */
+@keyframes pulsoSuave {
+    0% {
+        filter: drop-shadow(0 0 3px rgba(255, 255, 255));
+        transform: translateY(-50%) scale(1.70);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255));
+        transform: translateY(-50%) scale(2.05);
+    }
+
+    100% {
+        filter: drop-shadow(0 0 3px rgba(255, 255, 255));
+        transform: translateY(-50%) scale(1.70);
+    }
+}
+
 /* --- BOTONES --- */
 .flecha {
     position: absolute;
     pointer-events: auto;
+    color: #000;
     right: 2vmin;
     top: 50%;
 
@@ -180,10 +277,11 @@ html {
     border: none;
     cursor: pointer;
     z-index: 1000;
-
     display: flex;
     justify-content: center;
     align-items: center;
+
+    animation: pulsoSuave 3s ease-in-out infinite;
 
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
         filter 0.3s ease;
@@ -191,17 +289,54 @@ html {
 
 .flecha:hover {
     transform: translateY(-50%) scale(1.2);
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 1));
 }
 
 .flecha img {
     width: 6vw;
     min-width: 35px;
     max-width: 70px;
-    filter: invert(1);
+    color: #000;
 }
 
 .flecha.prev {
     left: 2vmin;
     right: auto;
+}
+
+/* --- ADAPTACIÓN PARA MÓVILES (Celulares) --- */
+@media (max-width: 768px) {
+
+    .flecha {
+        display: none !important;
+    }
+
+    /* 2. El libro ocupa toda la pantalla */
+    .libro {
+        width: 100vw;
+        height: 100vw;
+        max-width: none;
+        max-height: none;
+    }
+
+    /* 3. Anulamos el comportamiento de Desktop */
+    .libro.abierto {
+        transform: translateX(0) !important;
+    }
+
+    .libro.cerrado-back {
+        /* El back cover (que está a la izquierda) necesita que el libro se corra a la derecha para verse */
+        transform: translateX(100vw) !important;
+    }
+
+    /* 4. CLASES DE CÁMARA MÓVIL (El Paneo) */
+    .libro.mobile-izq {
+        /* Empujamos el libro a la derecha para enfocar la hoja izquierda que acaba de abrirse */
+        transform: translateX(100vw) !important;
+    }
+
+    .libro.mobile-der {
+        /* Dejamos el libro a la izquierda para enfocar la hoja derecha */
+        transform: translateX(0) !important;
+    }
 }
