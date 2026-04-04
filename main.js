@@ -1,31 +1,21 @@
 // --- CONFIGURACIÓN DE AUDIO ---
-const musicaFondo = new Audio('./Public/Sounds/bgAudio.m4a');
+const musicaFondo = new Audio('./Public/Sounds/music.wav');
 musicaFondo.loop = true;
-musicaFondo.volume = 0.3;
+musicaFondo.volume = 0.7;
 
 const btnPlayPause = document.getElementById('btn-playpause');
-const btnMute = document.getElementById('btn-mute');
-const sliderVol = document.getElementById('slider-vol');
+const imgPlayPause = document.getElementById('img-playpause')
 
 window.addEventListener('load', () => {
     const loader = document.getElementById('loader');
     const escenario = document.querySelector('.escenario');
     const btnEntrar = document.getElementById('btn-entrar');
-    const videoFondo = document.getElementById('bg-video');
 
-    // Función que habilita el botón cuando todo está listo
-    const habilitarEntrada = () => {
-        btnEntrar.style.display = 'block'; // Mostramos el botón
-    };
 
-    if (!videoFondo || videoFondo.readyState >= 3) {
-        habilitarEntrada();
-    } else {
-        videoFondo.addEventListener('canplaythrough', habilitarEntrada, { once: true });
-    }
+    btnEntrar.style.display = 'block';
 
     btnEntrar.addEventListener('click', () => {
-        musicaFondo.play().catch(e => console.log("Audio bloqueado:", e));
+        //musicaFondo.play().catch(e => console.log("Audio bloqueado:", e));
 
         loader.style.opacity = '0';
         escenario.style.visibility = 'visible';
@@ -39,22 +29,11 @@ window.addEventListener('load', () => {
 btnPlayPause.addEventListener('click', () => {
     if (musicaFondo.paused) {
         musicaFondo.play();
-        btnPlayPause.textContent = '⏸️'; // Cambiamos a pausa
+        imgPlayPause.src = 'Public/Utils/pause.png'
     } else {
         musicaFondo.pause();
-        btnPlayPause.textContent = '▶️'; // Cambiamos a play
+        imgPlayPause.src = 'Public/Utils/play.png'
     }
-});
-
-// Mute
-btnMute.addEventListener('click', () => {
-    musicaFondo.muted = !musicaFondo.muted;
-    btnMute.textContent = musicaFondo.muted ? '🔇' : '🔊';
-});
-
-// Volumen
-sliderVol.addEventListener('input', (e) => {
-    musicaFondo.volume = e.target.value;
 });
 
 const btnNext = document.getElementById('btn-next');
@@ -65,8 +44,8 @@ const paginas = document.querySelectorAll('.pagina');
 const nextPage = new Audio('./Public/Sounds/NextPage.m4a');
 const prevPage = new Audio('./Public/Sounds/PrevPage.m4a');
 
-nextPage.volume = 0.4;
-prevPage.volume = 0.4;
+nextPage.volume = 0.1;
+prevPage.volume = 0.1;
 
 let paginaActual = 0;
 const totalPaginas = paginas.length;

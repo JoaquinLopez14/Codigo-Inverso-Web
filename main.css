@@ -13,6 +13,7 @@ html {
     align-items: center;
     overflow: hidden;
     font-family: sans-serif;
+    background-color: #101010;
 }
 
 /* --- OCULTAR BARRAS DE SCROLL --- */
@@ -34,14 +35,22 @@ html,
     /* Firefox */
 }
 
-#bg-video {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100dvh;
-    object-fit: cover;
-    z-index: -1;
+/* El botón del loader */
+#btn-entrar {
+    margin-top: 30px;
+    padding: 2px 15px;
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: background 0.3s, color 0.3s;
+}
+
+#btn-entrar:hover {
+    background: white;
+    color: black;
 }
 
 #loader {
@@ -67,80 +76,20 @@ html,
 
 /* ANIMACIÓN DEL LOADER */
 
-@keyframes glowPulsante {
-    0% {
-        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
-        transform: scale(1);
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
     }
 
-    50% {
-        filter: drop-shadow(0 0 25px rgba(255, 255, 255, 1));
-        transform: scale(1.05);
-    }
-
-    100% {
-        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
-        transform: scale(1);
+    to {
+        transform: rotate(360deg);
     }
 }
 
-/* --- PANEL DE MÚSICA --- */
-.panel-musica {
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: 30px;
-    width: max-content;
-    position: absolute;
-    z-index: 2000;
-    display: flex;
-    gap: 15px;
-    align-items: center;
-    background: rgba(0, 0, 0, 0.6);
-    padding: 10px 15px;
-    border-radius: 30px;
-    backdrop-filter: blur(5px);
-}
-
-.panel-musica button {
-    background: none;
-    border: none;
-    color: white;
-    font-size: 1.2rem;
-    cursor: pointer;
-    filter: invert(1);
-    transition: transform 0.2s;
-}
-
-.panel-musica button:hover {
-    transform: scale(1.2);
-}
-
-/* El botón del loader */
-#btn-entrar {
-    margin-top: 30px;
-    padding: 10px 20px;
-    background: transparent;
-    border: 2px solid white;
-    color: white;
-    font-size: 1.2rem;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: background 0.3s, color 0.3s;
-}
-
-#btn-entrar:hover {
-    background: white;
-    color: black;
-}
-
-.logo-glow {
-    width: 150px;
+.logo-img {
+    width: 80px;
     height: auto;
-    animation: glowPulsante 2s ease-in-out infinite;
-}
-
-.escenario {
-    visibility: hidden;
+    animation: spin 2s linear infinite;
 }
 
 /* ANIMACION DE ENTRADA A LA PORTADA */
@@ -155,6 +104,11 @@ html,
     }
 }
 
+.escenario {
+    visibility: hidden;
+}
+
+
 .escenario[style*="visibility: visible"] {
     animation: aparecerSuave 4s ease-out;
     visibility: visible;
@@ -168,6 +122,42 @@ html,
     justify-content: center;
     align-items: center;
     position: relative;
+}
+
+.panel-musica {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 20px;
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+}
+
+.panel-musica button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.panel-musica button:hover {
+    transform: scale(1.1);
+}
+
+#btn-playpause img {
+    width: 50px;
+    height: auto;
+    display: block;
 }
 
 .libro {
@@ -245,34 +235,12 @@ html,
     background-position: right center;
 }
 
-/* --- ANIMACIÓN DE PULSO SUAVE --- */
-@keyframes pulsoSuave {
-    0% {
-        filter: drop-shadow(0 0 3px rgba(255, 255, 255));
-        transform: translateY(-50%) scale(1.70);
-    }
-
-    50% {
-        filter: drop-shadow(0 0 10px rgba(255, 255, 255));
-        transform: translateY(-50%) scale(2.05);
-    }
-
-    100% {
-        filter: drop-shadow(0 0 3px rgba(255, 255, 255));
-        transform: translateY(-50%) scale(1.70);
-    }
-}
-
 /* --- BOTONES --- */
 .flecha {
     position: absolute;
     pointer-events: auto;
-    color: #000;
     right: 2vmin;
-    top: 50%;
-
-    transform: translateY(-50%) scale(1);
-
+    top: 45%;
     background: none;
     border: none;
     cursor: pointer;
@@ -280,23 +248,16 @@ html,
     display: flex;
     justify-content: center;
     align-items: center;
-
-    animation: pulsoSuave 3s ease-in-out infinite;
-
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-        filter 0.3s ease;
-}
-
-.flecha:hover {
-    transform: translateY(-50%) scale(1.2);
-    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 1));
 }
 
 .flecha img {
-    width: 6vw;
-    min-width: 35px;
-    max-width: 70px;
-    color: #000;
+    width: 120px;
+}
+
+.flecha img:hover {
+    scale: 1.5;
+    transition-duration: 500ms;
+    animation: ease-in-out;
 }
 
 .flecha.prev {

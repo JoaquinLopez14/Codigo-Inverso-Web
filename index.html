@@ -10,21 +10,18 @@
 </head>
 
 <body>
-    <video autoplay muted loop playsinline id="bg-video">
-        <source src="Public/Utils/bgVisualizer.mp4" type="video/mp4">
-    </video>
     <div id="loader">
         <div class="logo-container">
-            <img src="Public/Utils/iso.png" alt="Cargando..." class="logo-glow">
+            <img src="Public/Utils/iso.png" alt="Cargando..." class="logo-img">
         </div>
-        <button id="btn-entrar" style="display: none;">Entrar</button>
+        <button id="btn-entrar" style="display: none;">entrar</button>
     </div>
 
     <div class="escenario">
         <div class="panel-musica">
-            <button id="btn-playpause">⏸️</button>
-            <button id="btn-mute">🔊</button>
-            <input type="range" id="slider-vol" min="0" max="1" step="0.01" value="0.3">
+            <button id="btn-playpause">
+                <img src="Public/Utils/pause.png" id="img-playpause" alt="Pausar">
+            </button>
         </div>
 
         <div class="libro" id="album">
@@ -72,14 +69,12 @@
     </div>
 
     <button id="btn-next" class="flecha">
-        <img src="Public/Utils/flecha-correcta.png" alt="Siguiente">
+        <img src="Public/Utils/flecha.png" alt="Siguiente">
     </button>
 
     <button id="btn-prev" class="flecha prev" style="display: none;">
-        <img src="Public/Utils/flecha-correcta.png" alt="Anterior" style="transform: rotate(180deg);">
+        <img src="Public/Utils/flecha.png" alt="Anterior" style="transform: rotate(180deg);">
     </button>
-
-    </div>
 
     <script src="main.js"></script>
 </body>
