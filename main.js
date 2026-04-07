@@ -1,24 +1,25 @@
 // --- CONFIGURACIÓN DE AUDIO ---
-const musicaFondo = new Audio('./Public/Sounds/music.wav');
+const musicaFondo = new Audio('./Public/Sounds/loop-f.m4a');
 musicaFondo.loop = true;
 musicaFondo.volume = 0.7;
 
 const btnPlayPause = document.getElementById('btn-playpause');
-const imgPlayPause = document.getElementById('img-playpause')
+const imgPlayPause = document.getElementById('img-playpause');
 
 window.addEventListener('load', () => {
     const loader = document.getElementById('loader');
     const escenario = document.querySelector('.escenario');
     const btnEntrar = document.getElementById('btn-entrar');
-
+    const panelMusica = document.querySelector('.panel-musica');
 
     btnEntrar.style.display = 'block';
 
     btnEntrar.addEventListener('click', () => {
-        //musicaFondo.play().catch(e => console.log("Audio bloqueado:", e));
+        musicaFondo.play().catch(e => console.log("Audio bloqueado:", e));
 
         loader.style.opacity = '0';
         escenario.style.visibility = 'visible';
+        panelMusica.style.display = 'flex';
         setTimeout(() => loader.remove(), 500);
     });
 });
@@ -29,17 +30,19 @@ window.addEventListener('load', () => {
 btnPlayPause.addEventListener('click', () => {
     if (musicaFondo.paused) {
         musicaFondo.play();
-        imgPlayPause.src = 'Public/Utils/pause.png'
+        imgPlayPause.src = 'Public/Utils/pause.png';
     } else {
         musicaFondo.pause();
-        imgPlayPause.src = 'Public/Utils/play.png'
+        imgPlayPause.src = 'Public/Utils/play.png';
     }
 });
 
+// --- VARIABLES DE NAVEGACIÓN ---
 const btnNext = document.getElementById('btn-next');
 const btnPrev = document.getElementById('btn-prev');
 const album = document.getElementById('album');
 const paginas = document.querySelectorAll('.pagina');
+const btnVolverDisco = document.getElementById('btn-volver-disco'); // Atrapamos el nuevo botón
 
 const nextPage = new Audio('./Public/Sounds/NextPage.m4a');
 const prevPage = new Audio('./Public/Sounds/PrevPage.m4a');
@@ -51,17 +54,16 @@ let paginaActual = 0;
 const totalPaginas = paginas.length;
 
 let moviendo = false;
+let modoInfo = false; // Nuestra bandera para saber si el disco desapareció
 
+// --- FUNCIONES CORE ---
 function organizarCapas() {
     paginas.forEach((hoja, indice) => {
         if (indice < paginaActual) {
-            // Páginas que ya pasaron (a la izquierda): z-index bajo
             hoja.style.zIndex = indice;
         } else if (indice === paginaActual) {
-            // La página que estamos viendo actualmente: z-index alto
             hoja.style.zIndex = 100;
         } else {
-            // Páginas que faltan (a la derecha): z-index inverso para que no se pisen
             hoja.style.zIndex = totalPaginas - indice;
         }
     });
@@ -69,9 +71,34 @@ function organizarCapas() {
 
 organizarCapas();
 
-btnNext.addEventListener('click', () => {
-    if (moviendo || paginaActual >= totalPaginas) return;
+function actualizarBotones() {
+    // Si el disco desapareció, escondemos TODO
+    btnNext.style.display = (modoInfo) ? 'none' : 'block';
+    btnPrev.style.display = (paginaActual === 0 || modoInfo) ? 'none' : 'block';
+}
 
+const seccionInfo = document.getElementById('seccion-info');
+
+// --- EVENTOS DE BOTONES ---
+btnNext.addEventListener('click', () => {
+    if (moviendo) return;
+
+    //Si estamos en la contratapa y le dan a Siguiente
+    if (paginaActual === totalPaginas) {
+        modoInfo = true;
+        actualizarBotones();
+
+        album.classList.add('retirada');
+
+        setTimeout(() => {
+            btnVolverDisco.style.display = 'block';
+            seccionInfo.style.display = 'flex';
+        }, 800);
+
+        return;
+    }
+
+    // --- COMPORTAMIENTO NORMAL DE PASAR PÁGINA ---
     nextPage.currentTime = 0;
     nextPage.play();
 
@@ -121,56 +148,83 @@ btnPrev.addEventListener('click', () => {
     }, { once: true });
 });
 
-function actualizarBotones() {
-    btnNext.style.display = (paginaActual === totalPaginas) ? 'none' : 'block';
-    btnPrev.style.display = (paginaActual === 0) ? 'none' : 'block';
-}
+// --- LÓGICA DE REINICIO ---
+btnVolverDisco.addEventListener('click', () => {
+    // 1. Desaparecemos el botón de volver
+    btnVolverDisco.style.display = 'none';
+    seccionInfo.style.display = 'none';
 
-/* --- NAVEGACIÓN TÁCTIL MÓVIL */
+    // 2. Apagamos la bandera de Modo Info
+    modoInfo = false;
+
+    // 3. Reset del contador de páginas
+    paginaActual = 0;
+
+    // 4. Cerramos todas las hojas (las "viramos" de vuelta)
+    paginas.forEach(p => p.classList.remove('abierta'));
+
+    // 5. El álbum vuelve de las sombras
+    // Le quitamos todas las clases que lo movieron o lo achicaron
+    album.classList.remove('retirada', 'cerrado-back', 'abierto', 'mobile-izq', 'mobile-der');
+
+    // 6. Recalculamos capas y botones como si fuera la primera vez
+    organizarCapas();
+    actualizarBotones();
+});
+
+/* --- NAVEGACIÓN TÁCTIL MÓVIL --- */
+let paneoMoviendo = false;
+
 document.body.addEventListener('click', (e) => {
-    // Ignorar si estamos en PC
     if (e.target.closest('.flecha') || e.target.closest('.panel-musica') || document.getElementById('loader')) return;
-    if (window.innerWidth > 768) return; // Solo ejecutar en celulares
+    if (window.innerWidth > 768) return;
+    if (modoInfo) return;
+
+    // SI LA PÁGINA O LA CÁMARA SE ESTÁN MOVIENDO, IGNORAMOS EL TOQUE
+    if (moviendo || paneoMoviendo) return;
 
     const mitadPantalla = window.innerWidth / 2;
     const toqueDerecha = e.clientX > mitadPantalla;
 
+    // Función que bloquea la pantalla táctil por 600ms mientras la cámara se mueve
+    const bloquearPaneo = () => {
+        paneoMoviendo = true;
+        setTimeout(() => { paneoMoviendo = false; }, 600);
+    };
+
     if (toqueDerecha) {
         if (paginaActual === 0) {
-            // PORTADA: Abrimos el libro y enfocamos la página Izquierda
             btnNext.click();
             album.classList.add('mobile-izq');
+            bloquearPaneo();
         }
         else if (paginaActual < totalPaginas) {
-            // ADENTRO DEL LIBRO:
             if (album.classList.contains('mobile-izq')) {
-                // Si vemos la Izquierda -> Solo movemos la cámara a la Derecha
                 album.classList.remove('mobile-izq');
                 album.classList.add('mobile-der');
+                bloquearPaneo();
             } else {
-                // Si vemos la Derecha -> Giramos hoja y enfocamos la nueva Izquierda
                 btnNext.click();
                 album.classList.remove('mobile-der');
                 if (paginaActual < totalPaginas) {
                     album.classList.add('mobile-izq');
                 }
             }
+        } else if (paginaActual === totalPaginas) {
+            btnNext.click();
         }
     } else {
-        // --- QUEREMOS RETROCEDER ---
         if (paginaActual === totalPaginas) {
-            // CONTRATAPA: Volvemos al interior y enfocamos la página Derecha
             btnPrev.click();
             album.classList.add('mobile-der');
+            bloquearPaneo();
         }
         else if (paginaActual > 0) {
-            // ADENTRO DEL LIBRO:
             if (album.classList.contains('mobile-der')) {
-                // Si vemos la Derecha -> Solo movemos la cámara a la Izquierda
                 album.classList.remove('mobile-der');
                 album.classList.add('mobile-izq');
+                bloquearPaneo();
             } else {
-                // Si vemos la Izquierda -> Cerramos hoja y enfocamos el lado Derecho anterior
                 btnPrev.click();
                 album.classList.remove('mobile-izq');
                 if (paginaActual > 0) {

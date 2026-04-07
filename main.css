@@ -2,6 +2,13 @@
     box-sizing: border-box;
 }
 
+@font-face {
+    font-family: 'Grotesk';
+    src: url('./Public/Fonts/Grotesk.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
 body,
 html {
     margin: 0;
@@ -12,7 +19,6 @@ html {
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    font-family: sans-serif;
     background-color: #101010;
 }
 
@@ -38,13 +44,14 @@ html,
 /* El botón del loader */
 #btn-entrar {
     margin-top: 30px;
-    padding: 2px 15px;
+    padding: 1px 8px;
     background: transparent;
-    border: 2px solid white;
+    border: 1px solid white;
     color: white;
-    font-size: 2rem;
+    font-size: 30px;
+    font-family: 'Grotesk', sans-serif;
     cursor: pointer;
-    border-radius: 10px;
+    border-radius: 8px;
     transition: background 0.3s, color 0.3s;
 }
 
@@ -92,6 +99,29 @@ html,
     animation: spin 2s linear infinite;
 }
 
+#btn-volver-disco {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: none;
+
+    z-index: 3000;
+
+    padding: 10px 15px;
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+    border-radius: 5px;
+    font-family: 'Grotesk', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#btn-volver-disco:hover {
+    background: white;
+    color: #101010;
+}
+
 /* ANIMACION DE ENTRADA A LA PORTADA */
 
 @keyframes aparecerSuave {
@@ -107,7 +137,6 @@ html,
 .escenario {
     visibility: hidden;
 }
-
 
 .escenario[style*="visibility: visible"] {
     animation: aparecerSuave 4s ease-out;
@@ -129,8 +158,8 @@ html,
     left: 50%;
     transform: translateX(-50%);
     bottom: 20px;
-    z-index: 2000;
-    display: flex;
+    z-index: 9999;
+    display: none;
     justify-content: center;
     align-items: center;
     width: 55px;
@@ -155,7 +184,7 @@ html,
 }
 
 #btn-playpause img {
-    width: 50px;
+    width: 20px;
     height: auto;
     display: block;
 }
@@ -166,9 +195,9 @@ html,
     position: relative;
     transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
     transform-style: preserve-3d;
-
     max-width: 900px;
     max-height: 900px;
+    transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.8s ease;
 }
 
 .libro.abierto {
@@ -265,6 +294,131 @@ html,
     right: auto;
 }
 
+.libro.retirada {
+    /* Mantenemos el translateX para que no pegue un salto, pero lo achicamos y lo volvemos invisible */
+    transform: translateX(100%) scale(0.5) !important;
+    opacity: 0;
+    pointer-events: none;
+    /* Para que no estorbe los clics cuando esté invisible */
+}
+
+/* --- MODO INFO (Los 3 Contenedores) --- */
+#seccion-info {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    font-family: 'Grotesk', sans-serif;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.info-perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+}
+
+.info-perfil p {
+    font-size: 20px;
+}
+
+.foto-perfil {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+}
+
+.redes-sociales {
+    display: flex;
+    gap: 15px;
+}
+
+.redes-sociales img {
+    width: 24px;
+    height: auto;
+    filter: invert(1);
+    transition: transform 0.5s;
+}
+
+.redes-sociales img:hover {
+    transform: scale(1.2);
+}
+
+.info-media {
+    display: flex;
+    gap: 20px;
+    width: 90%;
+    max-width: 1000px;
+    justify-content: center;
+}
+
+.card-media {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    overflow: hidden;
+    transition: all 0.5s ease-in-out;
+}
+
+.card-media:hover {
+    background-color: #42424289;
+    cursor: pointer;
+}
+
+.img-album {
+    width: 35%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 0.5px solid #434343;
+    border-radius: 5px;
+}
+
+.img-video {
+    width: 80%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 0.5px solid #434343;
+    border-radius: 20px;
+}
+
+.album-container {
+    display: flex;
+    align-items: center;
+    justify-items: center;
+    gap: 5px;
+}
+
+.album-container img {
+    width: 20px;
+    filter: invert(1);
+    border: none;
+}
+
+.card-media h2 {
+    margin-top: 1;
+    font-size: 15px;
+}
+
+.card-media p {
+    margin: 0;
+    font-size: 10px;
+    color: #6d6d6d
+}
+
 /* --- ADAPTACIÓN PARA MÓVILES (Celulares) --- */
 @media (max-width: 768px) {
 
@@ -299,5 +453,26 @@ html,
     .libro.mobile-der {
         /* Dejamos el libro a la izquierda para enfocar la hoja derecha */
         transform: translateX(0) !important;
+    }
+
+    .info-media {
+        flex-direction: column;
+    }
+
+    .card-media h2 {
+        margin-top: 1;
+        font-size: 10px;
+    }
+
+    .panel-musica {
+        bottom: 8px;
+        width: 35px;
+        height: 35px;
+    }
+
+    #btn-playpause img {
+        width: 20px;
+        height: auto;
+        display: block;
     }
 }

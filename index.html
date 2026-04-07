@@ -16,14 +16,15 @@
         </div>
         <button id="btn-entrar" style="display: none;">entrar</button>
     </div>
-
+    <button id="btn-volver-disco">
+        Volver al disco
+    </button>
+    <div class="panel-musica">
+        <button id="btn-playpause">
+            <img src="Public/Utils/pause.png" id="img-playpause" alt="Pausar">
+        </button>
+    </div>
     <div class="escenario">
-        <div class="panel-musica">
-            <button id="btn-playpause">
-                <img src="Public/Utils/pause.png" id="img-playpause" alt="Pausar">
-            </button>
-        </div>
-
         <div class="libro" id="album">
             <div class="pagina" id="p1">
                 <div class="cara frente entera" style="background-image: url('Public/Pages/Front.webp');"></div>
@@ -75,6 +76,42 @@
     <button id="btn-prev" class="flecha prev" style="display: none;">
         <img src="Public/Utils/flecha.png" alt="Anterior" style="transform: rotate(180deg);">
     </button>
+
+    <div id="seccion-info">
+        <div class="info-perfil">
+            <img src="Public/Links/spot.webp" alt="Código Inverso" class="foto-perfil">
+            <p>código inverso</p>
+
+            <div class="redes-sociales">
+                <a href="https://open.spotify.com/intl-es/artist/0CLH0SDHlAvGE1lrPxH2fY" target="_blank"><img
+                        src="Public/Svg/spotify.svg" alt="Spotify"></a>
+                <a href="https://www.instagram.com/codigoinverso?igsh=MXExY2IwbXVpZ2Z6bw==" target="_blank"><img
+                        src="Public/Svg/instagram.svg" alt="Instagram"></a>
+                <a href="https://www.youtube.com/@codigoinverso" target="_blank"><img src="Public/Svg/youtube.svg"
+                        alt="YouTube"></a>
+            </div>
+        </div>
+
+        <div class="info-media">
+
+            <a href="https://open.spotify.com/intl-es/album/4f7j2EuQtFbRU362DGTQAI" target="_blank" class="card-media"
+                style="text-decoration: none;">
+                <img src="Public/Links/portada.webp" class="img-album">
+                <h2>Código Inverso</h2>
+                <div class="album-container">
+                    <img src="Public/Svg/spotify.svg" class="spotify-card">
+                    <p> Album - Código Inverso</p>
+                </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=e8XnKtTLgh0" target="_blank" class="card-media"
+                style="text-decoration: none;">
+                <img src="Public/Links/portada2.webp" class="img-video">
+                <h2>código inverso - no tengo nada que dec!r [video oficial]</h2>
+            </a>
+
+        </div>
+    </div>
 
     <script src="main.js"></script>
 </body>
