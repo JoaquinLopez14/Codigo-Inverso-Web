@@ -11,10 +11,10 @@
 
 <body>
     <div id="loader">
-        <div class="logo-container">
-            <img src="Public/Utils/iso.png" alt="Cargando..." class="logo-img">
+        <div class="loader-container">
+            <img src="Public/Utils/iso.png" alt="Cargando..." class="logo-img" id="button-entry">
         </div>
-        <button id="btn-entrar" style="display: none;">entrar</button>
+        <p id="text-loader"> Cargando vinilo...</p>
     </div>
     <button id="btn-volver-disco">
         Volver al disco
@@ -25,6 +25,9 @@
         </button>
     </div>
     <div class="escenario">
+        <div id="hint-siguiente" class="tutorial-mobile hint-der">tocar el disco este lado para avanzar 🡫</div>
+        <div id="hint-anterior" class="tutorial-mobile hint-izq oculta">🡫 tocar el disco de este lado para volver
+        </div>
         <div class="libro" id="album">
             <div class="pagina" id="p1">
                 <div class="cara frente entera" style="background-image: url('Public/Pages/Front.webp');"></div>
@@ -79,7 +82,7 @@
 
     <div id="seccion-info">
         <div class="info-perfil">
-            <img src="Public/Links/spot.webp" alt="Código Inverso" class="foto-perfil">
+            <img src="Public/Links/spot2.jpeg" alt="Código Inverso" class="foto-perfil">
             <p>código inverso</p>
 
             <div class="redes-sociales">

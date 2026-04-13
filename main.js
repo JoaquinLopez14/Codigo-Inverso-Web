@@ -9,24 +9,48 @@ const imgPlayPause = document.getElementById('img-playpause');
 window.addEventListener('load', () => {
     const loader = document.getElementById('loader');
     const escenario = document.querySelector('.escenario');
-    const btnEntrar = document.getElementById('btn-entrar');
+    const btnEntrar = document.getElementById('button-entry');
     const panelMusica = document.querySelector('.panel-musica');
+    const imgLogo = document.querySelector('.logo-img');
+    const textoLoader = document.getElementById('text-loader');
 
-    btnEntrar.style.display = 'block';
+    imgLogo.style.animation = 'none';
 
+    textoLoader.classList.add('fade-out');
+
+    textoLoader.addEventListener('transitionend', () => {
+
+        if (textoLoader.classList.contains('fade-out')) {
+            textoLoader.innerText = "entrar";
+            textoLoader.classList.add('texto-listo');
+            textoLoader.classList.remove('fade-out');
+            imgLogo.classList.add('logo-brillante');
+            textoLoader.addEventListener('click', () => btnEntrar.click());
+        }
+    }, { once: true });
+
+    // --- EL EVENTO CLIC DE ENTRADA
     btnEntrar.addEventListener('click', () => {
         musicaFondo.play().catch(e => console.log("Audio bloqueado:", e));
+        textoLoader.classList.remove('texto-listo');
+        textoLoader.classList.add('fade-out');
 
-        loader.style.opacity = '0';
-        escenario.style.visibility = 'visible';
-        panelMusica.style.display = 'flex';
-        setTimeout(() => loader.remove(), 500);
+        imgLogo.classList.remove('logo-brillante');
+
+        setTimeout(() => {
+            imgLogo.classList.add('logo-zoom-out');
+        }, 1);
+
+        setTimeout(() => {
+            loader.style.opacity = '0';
+            escenario.style.visibility = 'visible';
+            panelMusica.style.display = 'flex';
+            setTimeout(() => loader.remove(), 1000);
+        }, 1000);
     });
 });
 
 // --- LÓGICA DEL REPRODUCTOR FLOTANTE ---
-
-// Play / Pause
 btnPlayPause.addEventListener('click', () => {
     if (musicaFondo.paused) {
         musicaFondo.play();
@@ -42,7 +66,7 @@ const btnNext = document.getElementById('btn-next');
 const btnPrev = document.getElementById('btn-prev');
 const album = document.getElementById('album');
 const paginas = document.querySelectorAll('.pagina');
-const btnVolverDisco = document.getElementById('btn-volver-disco'); // Atrapamos el nuevo botón
+const btnVolverDisco = document.getElementById('btn-volver-disco');
 
 const nextPage = new Audio('./Public/Sounds/NextPage.m4a');
 const prevPage = new Audio('./Public/Sounds/PrevPage.m4a');
@@ -54,7 +78,7 @@ let paginaActual = 0;
 const totalPaginas = paginas.length;
 
 let moviendo = false;
-let modoInfo = false; // Nuestra bandera para saber si el disco desapareció
+let modoInfo = false;
 
 // --- FUNCIONES CORE ---
 function organizarCapas() {
@@ -79,6 +103,12 @@ function actualizarBotones() {
 
 const seccionInfo = document.getElementById('seccion-info');
 
+let tutorialSiguienteVisto = false;
+let tutorialAnteriorVisto = false;
+
+const hintSiguiente = document.getElementById('hint-siguiente');
+const hintAnterior = document.getElementById('hint-anterior');
+
 // --- EVENTOS DE BOTONES ---
 btnNext.addEventListener('click', () => {
     if (moviendo) return;
@@ -92,7 +122,7 @@ btnNext.addEventListener('click', () => {
 
         setTimeout(() => {
             btnVolverDisco.style.display = 'block';
-            seccionInfo.style.display = 'flex';
+            seccionInfo.classList.add('mostrar-info');
         }, 800);
 
         return;
@@ -109,6 +139,18 @@ btnNext.addEventListener('click', () => {
     if (paginaActual === totalPaginas - 1) {
         album.classList.remove('abierto');
         album.classList.add('cerrado-back');
+    }
+
+    if (!tutorialSiguienteVisto) {
+        // 1. Ocultamos el cartel derecho para siempre
+        hintSiguiente.classList.add('oculta');
+        tutorialSiguienteVisto = true;
+
+        // 2. Le mostramos el cartel izquierdo porque ahora sí tiene a dónde volver
+        // (Solo si nunca lo vio antes)
+        if (!tutorialAnteriorVisto) {
+            hintAnterior.classList.remove('oculta');
+        }
     }
 
     hojaAVirar.style.zIndex = 1000;
@@ -138,6 +180,11 @@ btnPrev.addEventListener('click', () => {
     }
     if (paginaActual === 0) album.classList.remove('abierto');
 
+    if (!tutorialAnteriorVisto) {
+        hintAnterior.classList.add('oculta');
+        tutorialAnteriorVisto = true;
+    }
+
     hojaACerrar.style.zIndex = 1000;
     hojaACerrar.classList.remove('abierta');
 
@@ -152,7 +199,7 @@ btnPrev.addEventListener('click', () => {
 btnVolverDisco.addEventListener('click', () => {
     // 1. Desaparecemos el botón de volver
     btnVolverDisco.style.display = 'none';
-    seccionInfo.style.display = 'none';
+    seccionInfo.classList.remove('mostrar-info');
 
     // 2. Apagamos la bandera de Modo Info
     modoInfo = false;
