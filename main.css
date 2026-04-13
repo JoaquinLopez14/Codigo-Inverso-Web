@@ -89,6 +89,7 @@ html {
     filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0));
     animation: spin 2s linear infinite;
     transition: transform 1.5s ease-in-out, opacity 1.5s ease-in-out, filter 1.5s ease-in-out;
+    cursor: pointer;
 }
 
 .fade-out {
@@ -512,6 +513,15 @@ html {
     left: 5%;
 }
 
+.flechita-hint {
+    width: 50px;
+    /* Ajustalo para que quede del mismo alto que el texto */
+    height: auto;
+
+    /* Dependiendo de para dónde mire tu PNG original, acá le mandás 90deg, -90deg o 180deg para que apunte abajo */
+    transform: rotate(90deg);
+}
+
 /* La clase para desaparecerlos limpiamente */
 .oculta {
     opacity: 0 !important;
@@ -536,7 +546,8 @@ html {
 @media (max-width: 768px) {
 
     .tutorial-mobile {
-        display: block;
+        display: flex;
+        align-items: center;
     }
 
     .flecha {
