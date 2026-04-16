@@ -55,7 +55,6 @@ html {
 }
 
 #loader {
-    margin-top: 10px;
     position: fixed;
     top: 0;
     left: 0;
@@ -150,6 +149,50 @@ html {
 .texto-listo {
     animation: parpadeoSuave 1s infinite alternate;
     cursor: pointer;
+}
+
+.texto-skip {
+    color: rgba(179, 179, 179, 0.5);
+    font-family: 'Grotesk', sans-serif;
+    font-size: 12px;
+    margin-top: 30px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    z-index: 10000;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease, color 0.3s ease;
+}
+
+.texto-skip:hover {
+    color: rgba(255, 255, 255, 1);
+}
+
+.mostrar-skip {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* --- BOTÓN DE FECHAS (El hermano de Skip) --- */
+.texto-fechas {
+    color: rgba(179, 179, 179, 0.5);
+    font-family: 'Grotesk', sans-serif;
+    font-size: 12px;
+    margin-top: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    z-index: 10000;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease, color 0.3s ease;
+}
+
+.texto-fechas:hover {
+    color: rgba(255, 255, 255, 1);
 }
 
 #btn-volver-disco {
@@ -401,7 +444,20 @@ html {
     width: 100px;
     height: 100px;
     border-radius: 50%;
-    object-fit: fill;
+    /* Círculo perfecto estándar */
+
+    /* ACÁ ESTÁ LA MAGIA DEL FONDO */
+    /* Poné acá la ruta REAL a tu foto optimizada */
+    background-image: url('./Public/Links/spot2.jpeg');
+
+    /* 'cover' le dice: "Llená toda la caja, escalá la foto hasta que tape el círculo" */
+    background-size: cover;
+
+    /* Centrá la foto para que el corte sea perfecto */
+    background-position: center;
+
+    /* No repitas la foto */
+    background-repeat: no-repeat;
 }
 
 .redes-sociales {
@@ -528,6 +584,28 @@ html {
     visibility: hidden;
 }
 
+.info {
+    font-family: 'Grotesk', sans-serif;
+    color: beige;
+    font-size: 15px;
+}
+
+.btn-volver-loader {
+    position: absolute;
+    color: rgba(179, 179, 179, 0.5);
+    font-family: 'Grotesk', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    margin-top: 20px
+}
+
+.btn-volver-loader:hover {
+    color: rgba(255, 255, 255, 1);
+}
+
 @keyframes latidoTutorial {
 
     0%,
@@ -602,5 +680,9 @@ html {
         width: 20px;
         height: auto;
         display: block;
+    }
+
+    .btn-volver-loader {
+        top: 0;
     }
 }

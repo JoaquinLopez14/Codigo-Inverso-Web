@@ -13,6 +13,8 @@ window.addEventListener('load', () => {
     const panelMusica = document.querySelector('.panel-musica');
     const imgLogo = document.querySelector('.logo-img');
     const textoLoader = document.getElementById('text-loader');
+    const textInfo = document.getElementById('btn-skip')
+    const textFechas = document.getElementById('btn-fechas');
 
     imgLogo.style.animation = 'none';
 
@@ -26,14 +28,30 @@ window.addEventListener('load', () => {
             textoLoader.classList.remove('fade-out');
             imgLogo.classList.add('logo-brillante');
             textoLoader.addEventListener('click', () => btnEntrar.click());
+            if (textInfo) {
+                textInfo.classList.add('mostrar-skip');
+            }
+            if (textFechas) {
+                textFechas.classList.add('mostrar-skip');
+            }
         }
     }, { once: true });
 
     // --- EL EVENTO CLIC DE ENTRADA
     btnEntrar.addEventListener('click', () => {
         musicaFondo.play().catch(e => console.log("Audio bloqueado:", e));
+
         textoLoader.classList.remove('texto-listo');
         textoLoader.classList.add('fade-out');
+
+        if (textInfo) {
+            textInfo.classList.remove('mostrar-skip');
+            textInfo.classList.add('fade-out');
+        }
+        if (textFechas) {
+            textFechas.classList.remove('mostrar-skip');
+            textFechas.classList.add('fade-out');
+        }
 
         imgLogo.classList.remove('logo-brillante');
 
@@ -109,22 +127,69 @@ let tutorialAnteriorVisto = false;
 const hintSiguiente = document.getElementById('hint-siguiente');
 const hintAnterior = document.getElementById('hint-anterior');
 
-// --- EVENTOS DE BOTONES ---
-btnNext.addEventListener('click', () => {
-    if (moviendo) return;
+// --- LA FUNCIÓN MAESTRA PARA IR A LA INFO ---
+function irASeccionInfo(vieneDelLoader = false) {
+    modoInfo = true;
+    actualizarBotones();
+    // SOLO los ocultamos visualmente, NO tocamos las variables tutorialSiguienteVisto / tutorialAnteriorVisto
+    hintSiguiente.classList.add('oculta');
+    hintAnterior.classList.add('oculta');
 
-    //Si estamos en la contratapa y le dan a Siguiente
-    if (paginaActual === totalPaginas) {
-        modoInfo = true;
-        actualizarBotones();
+    if (vieneDelLoader) {
+        // SI APRETÓ "SKIP" EN EL LOADER:
+        musicaFondo.play().catch(e => console.log("Audio bloqueado:", e));
+
+        const loader = document.getElementById('loader');
+        const escenario = document.querySelector('.escenario');
+        const panelMusica = document.querySelector('.panel-musica');
+
+        loader.style.opacity = '0';
+        escenario.style.visibility = 'visible';
+        panelMusica.style.display = 'flex';
+        setTimeout(() => loader.remove(), 500);
+
+        album.style.transition = 'none';
 
         album.classList.add('retirada');
 
+        album.offsetHeight;
+
+        album.style.transition = '';
+
+        btnVolverDisco.style.display = 'block';
+        seccionInfo.classList.add('mostrar-info');
+
+    } else {
+        album.classList.add('retirada');
         setTimeout(() => {
             btnVolverDisco.style.display = 'block';
             seccionInfo.classList.add('mostrar-info');
         }, 800);
+    }
+}
 
+// --- EL EVENTO CLIC DEL BOTÓN SKIP ---
+const btnSkip = document.getElementById('btn-skip');
+if (btnSkip) {
+    btnSkip.addEventListener('click', () => {
+        irASeccionInfo(true); // Le decimos "true" para que haga todo el teletransporte de golpe
+    });
+}
+
+const btnFechasNav = document.getElementById('btn-fechas');
+if (btnFechasNav) {
+    btnFechasNav.addEventListener('click', () => {
+        // Esto redirige mágicamente sin tocar el HTML
+        window.location.href = 'fechas.html';
+    });
+}
+
+// --- EVENTOS DE BOTONES ---
+btnNext.addEventListener('click', () => {
+    if (moviendo) return;
+
+    if (paginaActual === totalPaginas) {
+        irASeccionInfo(false); // Le decimos "false" porque NO viene del loader
         return;
     }
 
@@ -163,6 +228,7 @@ btnNext.addEventListener('click', () => {
         moviendo = false;
     }, { once: true });
 });
+
 
 btnPrev.addEventListener('click', () => {
     if (moviendo || paginaActual <= 0) return;
@@ -213,6 +279,10 @@ btnVolverDisco.addEventListener('click', () => {
     // 5. El álbum vuelve de las sombras
     // Le quitamos todas las clases que lo movieron o lo achicaron
     album.classList.remove('retirada', 'cerrado-back', 'abierto', 'mobile-izq', 'mobile-der');
+
+    if (!tutorialSiguienteVisto) {
+        hintSiguiente.classList.remove('oculta');
+    }
 
     // 6. Recalculamos capas y botones como si fuera la primera vez
     organizarCapas();
