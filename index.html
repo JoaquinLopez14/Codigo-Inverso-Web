@@ -12,88 +12,89 @@
 <body>
     <div id="loader">
         <div class="loader-container">
-            <img src="Public/Utils/iso.png" alt="Cargando..." class="logo-img" id="button-entry">
+            <img src="Public/Utils/iso.png" alt="Cargando..." class="loader-logo" id="loader-entry-button">
         </div>
-        <p id="text-loader"> Cargando vinilo...</p>
-        <div id="btn-skip" class="texto-skip">Info</div>
-        <div id="btn-fechas" class="texto-fechas">Fechas</div>
-        <div id="btn-fechas" class="texto-fechas"></div>
+        <p id="loader-text"> Cargando vinilo...</p>
+        <div id="info-button" class="loader-action loader-action-secondary">Info</div>
+        <div id="dates-button" class="loader-action loader-action-tertiary">Fechas</div>
     </div>
-    <button id="btn-volver-disco">
-        Volver al disco
-    </button>
-    <div class="panel-musica">
-        <button id="btn-playpause">
-            <img src="Public/Utils/pause.png" id="img-playpause" alt="Pausar">
+
+    <div class="audio-panel">
+        <button id="play-pause-button">
+            <img src="Public/Utils/pause.png" id="play-pause-icon" alt="Pausar">
         </button>
     </div>
-    <div class="escenario">
-        <div id="hint-siguiente" class="tutorial-mobile hint-der">
+
+    <div class="stage">
+        <a href="index.html" class="back-to-home-link">volver al inicio</a>
+
+        <div id="next-hint" class="mobile-tutorial right-hint">
             <span>tocar esta parte del album para avanzar</span>
-            <img src="Public/Utils/flecha.png" alt="Abajo" class="flechita-hint">
+            <img src="Public/Utils/flecha.png" alt="Abajo" class="hint-arrow">
         </div>
-        <div id="hint-anterior" class="tutorial-mobile hint-izq oculta">
-            <img src="Public/Utils/flecha.png" alt="Abajo" class="flechita-hint">
+
+        <div id="previous-hint" class="mobile-tutorial left-hint is-hidden">
+            <img src="Public/Utils/flecha.png" alt="Abajo" class="hint-arrow">
             <span>tocar esta parte del album para volver</span>
         </div>
-        <div class="libro" id="album">
-            <div class="pagina" id="p1">
-                <div class="cara frente entera" style="background-image: url('Public/Pages/Front.webp');"></div>
-                <div class="cara dorso mitad-izq" style="background-image: url('Public/Pages/2.webp');"></div>
+
+        <div class="album-book" id="album-book">
+            <div class="album-page" id="page-1">
+                <div class="page-face front-face full-page" style="background-image: url('Public/Pages/Front.webp');"></div>
+                <div class="page-face back-face left-half" style="background-image: url('Public/Pages/2.webp');"></div>
             </div>
 
-            <div class="pagina" id="p2">
-                <div class="cara frente mitad-der" style="background-image: url('Public/Pages/2.webp');"></div>
-                <div class="cara dorso mitad-izq" style="background-image: url('Public/Pages/3.webp');"></div>
+            <div class="album-page" id="page-2">
+                <div class="page-face front-face right-half" style="background-image: url('Public/Pages/2.webp');"></div>
+                <div class="page-face back-face left-half" style="background-image: url('Public/Pages/3.webp');"></div>
             </div>
 
-            <div class="pagina" id="p3">
-                <div class="cara frente mitad-der" style="background-image: url('Public/Pages/3.webp');"></div>
-                <div class="cara dorso mitad-izq" style="background-image: url('Public/Pages/4.webp');"></div>
+            <div class="album-page" id="page-3">
+                <div class="page-face front-face right-half" style="background-image: url('Public/Pages/3.webp');"></div>
+                <div class="page-face back-face left-half" style="background-image: url('Public/Pages/4.webp');"></div>
             </div>
 
-            <div class="pagina" id="p4">
-                <div class="cara frente mitad-der" style="background-image: url('Public/Pages/4.webp');"></div>
-                <div class="cara dorso mitad-izq" style="background-image: url('Public/Pages/5.webp');"></div>
+            <div class="album-page" id="page-4">
+                <div class="page-face front-face right-half" style="background-image: url('Public/Pages/4.webp');"></div>
+                <div class="page-face back-face left-half" style="background-image: url('Public/Pages/5.webp');"></div>
             </div>
 
-            <div class="pagina" id="p5">
-                <div class="cara frente mitad-der" style="background-image: url('Public/Pages/5.webp');"></div>
-                <div class="cara dorso mitad-izq" style="background-image: url('Public/Pages/6.webp');"></div>
+            <div class="album-page" id="page-5">
+                <div class="page-face front-face right-half" style="background-image: url('Public/Pages/5.webp');"></div>
+                <div class="page-face back-face left-half" style="background-image: url('Public/Pages/6.webp');"></div>
             </div>
 
-            <div class="pagina" id="p6">
-                <div class="cara frente mitad-der" style="background-image: url('Public/Pages/6.webp');"></div>
-                <div class="cara dorso mitad-izq" style="background-image: url('Public/Pages/7.webp');"></div>
+            <div class="album-page" id="page-6">
+                <div class="page-face front-face right-half" style="background-image: url('Public/Pages/6.webp');"></div>
+                <div class="page-face back-face left-half" style="background-image: url('Public/Pages/7.webp');"></div>
             </div>
 
-            <div class="pagina" id="p7">
-                <div class="cara frente mitad-der" style="background-image: url('Public/Pages/7.webp');"></div>
-                <div class="cara dorso mitad-izq" style="background-image: url('Public/Pages/8.webp');"></div>
+            <div class="album-page" id="page-7">
+                <div class="page-face front-face right-half" style="background-image: url('Public/Pages/7.webp');"></div>
+                <div class="page-face back-face left-half" style="background-image: url('Public/Pages/8.webp');"></div>
             </div>
 
-            <div class="pagina" id="p8">
-                <div class="cara frente mitad-der" style="background-image: url('Public/Pages/8.webp');"></div>
-                <div class="cara dorso entera" style="background-image: url('Public/Pages/Back.webp');"></div>
+            <div class="album-page" id="page-8">
+                <div class="page-face front-face right-half" style="background-image: url('Public/Pages/8.webp');"></div>
+                <div class="page-face back-face full-page" style="background-image: url('Public/Pages/Back.webp');"></div>
             </div>
-
         </div>
     </div>
 
-    <button id="btn-next" class="flecha">
+    <button id="next-button" class="navigation-arrow">
         <img src="Public/Utils/flecha.png" alt="Siguiente">
     </button>
 
-    <button id="btn-prev" class="flecha prev" style="display: none;">
+    <button id="previous-button" class="navigation-arrow previous-arrow" style="display: none;">
         <img src="Public/Utils/flecha.png" alt="Anterior" style="transform: rotate(180deg);">
     </button>
 
-    <div id="seccion-info">
-        <div class="info-perfil">
-            <div class="foto-perfil"></div>
+    <div id="info-section">
+        <div class="profile-info">
+            <div class="profile-photo"></div>
             <p>código inverso</p>
 
-            <div class="redes-sociales">
+            <div class="social-links">
                 <a href="https://open.spotify.com/intl-es/artist/0CLH0SDHlAvGE1lrPxH2fY" target="_blank"><img
                         src="Public/Svg/spotify.svg" alt="Spotify"></a>
                 <a href="https://www.instagram.com/codigoinverso?igsh=MXExY2IwbXVpZ2Z6bw==" target="_blank"><img
@@ -103,28 +104,26 @@
             </div>
         </div>
 
-        <div class="info-media">
-
-            <a href="https://open.spotify.com/intl-es/album/4f7j2EuQtFbRU362DGTQAI" target="_blank" class="card-media"
+        <div class="media-section">
+            <a href="https://open.spotify.com/intl-es/album/4f7j2EuQtFbRU362DGTQAI" target="_blank" class="media-card"
                 style="text-decoration: none;">
-                <img src="Public/Links/portada.webp" class="img-album">
+                <img src="Public/Links/portada.webp" class="album-cover" alt="Portada del album Código Inverso">
                 <h2>Código Inverso</h2>
-                <div class="album-container">
-                    <img src="Public/Svg/spotify.svg" class="spotify-card">
+                <div class="album-meta">
+                    <img src="Public/Svg/spotify.svg" class="platform-icon" alt="Spotify">
                     <p> Album - Código Inverso</p>
                 </div>
             </a>
 
-            <a href="https://www.youtube.com/watch?v=e8XnKtTLgh0" target="_blank" class="card-media"
+            <a href="https://www.youtube.com/watch?v=e8XnKtTLgh0" target="_blank" class="media-card"
                 style="text-decoration: none;">
-                <img src="Public/Links/portada2.webp" class="img-video">
+                <img src="Public/Links/portada2.webp" class="video-cover" alt="Portada del video oficial">
                 <h2>código inverso - no tengo nada que dec!r [video oficial]</h2>
             </a>
-
         </div>
     </div>
 
-    <script src="main.js"></script>
+    <script type="module" src="main.js"></script>
 </body>
 
 </html>
