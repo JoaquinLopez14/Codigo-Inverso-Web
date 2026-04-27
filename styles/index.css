@@ -72,6 +72,7 @@
 }
 
 @keyframes tutorialPulse {
+
     0%,
     100% {
         transform: translateY(0);
@@ -323,7 +324,7 @@
     align-items: center;
 }
 
-.navigation-arrow img {
+.navigation-arrow {
     width: 120px;
 }
 
@@ -504,6 +505,10 @@
 
     .navigation-arrow {
         display: none !important;
+    }
+
+    .back-to-home-link {
+        top: 5em
     }
 
     .album-book {
