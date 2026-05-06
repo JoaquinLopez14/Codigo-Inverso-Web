@@ -183,8 +183,6 @@
     align-items: center;
     position: relative;
     visibility: hidden;
-    z-index: 2000;
-    pointer-events: none;
 }
 
 .stage.is-visible {
@@ -192,7 +190,7 @@
     animation: fadeStageIn 4s ease-out;
 }
 
-.stage .back-to-home-link {
+.back-to-home-link {
     position: fixed;
     left: 50%;
     transform: translateX(-50%);
@@ -324,7 +322,7 @@
     align-items: center;
 }
 
-.navigation-arrow {
+.navigation-arrow img {
     width: 120px;
 }
 
