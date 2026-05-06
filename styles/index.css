@@ -452,7 +452,7 @@
 }
 
 .media-card h2 {
-    margin-top: 0;
+    margin-top: 1;
     font-size: 15px;
 }
 
@@ -506,7 +506,7 @@
     }
 
     .back-to-home-link {
-        top: 5em
+        top: 1em
     }
 
     .album-book {
@@ -537,7 +537,7 @@
     }
 
     .media-card h2 {
-        margin-top: 0;
+        margin-top: 1;
         font-size: 10px;
     }
 
