@@ -91,6 +91,31 @@
         width: 100%;
         padding: 0 16px;
     }
+
+    .page-title {
+        font-size: 18px;
+    }
+
+    .dates-page {
+        width: min(90vw, 320px);
+        padding: 16px;
+    }
+
+    .date-card-photo {
+        height: 300px;
+    }
+
+    .date-card-content {
+        padding: 16px 20px 18px;
+    }
+
+    .date-card-date {
+        font-size: 18px;
+    }
+
+    .date-card-place {
+        font-size: 11px;
+    }
 }
 
 
