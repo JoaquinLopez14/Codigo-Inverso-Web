@@ -369,7 +369,7 @@ function bindEvents() {
     elements.playPauseButton.addEventListener('click', togglePlayback);
     elements.infoButton.addEventListener('click', () => goToInfoSection(true));
     elements.datesButton.addEventListener('click', () => {
-        window.location.href = 'fechas.html';
+        window.location.href = 'fechas/';
     });
     elements.nextButton.addEventListener('click', goToNextPage);
     elements.previousButton.addEventListener('click', goToPreviousPage);
